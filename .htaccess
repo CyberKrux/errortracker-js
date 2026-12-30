@@ -1,0 +1,6 @@
+# Only the two SDK scripts are public. README, package.json and tests stay private.
+<FilesMatch "^(errortracker|react)\.js$">
+  Require all granted
+  Header set Access-Control-Allow-Origin "*"
+  Header set Cache-Control "public, max-age=3600"
+</FilesMatch>

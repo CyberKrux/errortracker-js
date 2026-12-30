@@ -1,0 +1,16 @@
+{
+  "name": "errortracker-browser",
+  "version": "1.0.0",
+  "description": "Send browser and React errors to errortracker. Free error tracking.",
+  "main": "errortracker.js",
+  "browser": "errortracker.js",
+  "exports": {
+    ".": "./errortracker.js",
+    "./react": "./react.js"
+  },
+  "files": ["errortracker.js", "react.js", "README.md"],
+  "peerDependencies": { "react": ">=16.8" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "scripts": { "test": "node test.js" },
+  "license": "MIT"
+}
