@@ -8,9 +8,25 @@
     ".": "./errortracker.js",
     "./react": "./react.js"
   },
-  "files": ["errortracker.js", "react.js", "README.md"],
-  "peerDependencies": { "react": ">=16.8" },
-  "peerDependenciesMeta": { "react": { "optional": true } },
-  "scripts": { "test": "node test.js" },
-  "license": "MIT"
+  "files": [
+    "errortracker.js",
+    "react.js",
+    "upload-sourcemaps.js",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": ">=16.8"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node test.js"
+  },
+  "license": "MIT",
+  "bin": {
+    "errortracker-upload-sourcemaps": "upload-sourcemaps.js"
+  }
 }

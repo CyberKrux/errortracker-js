@@ -63,6 +63,22 @@ Options: `sampleRate` (0 to 1), `ignoreErrors` (strings or regexes), `beforeSend
 - Your project key can only send errors, never read them. Limit it to your domains on the Setup page.
 - Sends no cookies (`credentials: 'omit'`).
 
-Minified production code needs source maps to show real file names. Source map upload is coming next.
+## Source maps
+
+Minified code reports frames like `app.3f9a.js:1:48210`. Upload your maps after each build and
+errortracker shows your real files, functions and source lines instead:
+
+```bash
+ERRORTRACKER_SECRET=ets_... npx errortracker-upload-sourcemaps \
+  --dir dist --url-prefix '~/' --release v1.4.0 \
+  --endpoint https://errortracker.dev/api/v1/source-maps --delete-after
+```
+
+- `--release` must equal the `release` you pass to `init`.
+- `--url-prefix` + the file's path inside `--dir` must be the path the browser loads it from
+  (`dist/assets/app.js` with `'~/'` is `/assets/app.js`).
+- The **secret** key (from the Setup page) goes in your CI secrets. The public key is refused.
+- `--delete-after` removes the `.map` files so you don't deploy your source code.
+- On Git Bash (Windows), quote `'~/'` and set `MSYS_NO_PATHCONV=1`, or the shell rewrites the path.
 
 Tests: `node test.js`
