@@ -1,19 +1,46 @@
 {
-  "name": "errortracker-browser",
+  "name": "errortracker",
   "version": "1.0.0",
   "description": "Send browser and React errors to errortracker. Free error tracking.",
+  "keywords": [
+    "error tracking",
+    "error monitoring",
+    "crash reporting",
+    "javascript",
+    "react",
+    "source maps"
+  ],
+  "homepage": "https://errortracker.dev",
+  "bugs": {
+    "url": "https://github.com/CyberKrux/errortracker-js/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CyberKrux/errortracker-js.git"
+  },
+  "license": "MIT",
+  "author": "CyberKrux (https://errortracker.dev)",
   "main": "errortracker.js",
   "browser": "errortracker.js",
   "exports": {
     ".": "./errortracker.js",
-    "./react": "./react.js"
+    "./react": "./react.js",
+    "./package.json": "./package.json"
   },
   "files": [
     "errortracker.js",
     "react.js",
     "upload-sourcemaps.js",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "bin": {
+    "errortracker-upload-sourcemaps": "upload-sourcemaps.js"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
   "peerDependencies": {
     "react": ">=16.8"
   },
@@ -23,10 +50,7 @@
     }
   },
   "scripts": {
-    "test": "node test.js"
-  },
-  "license": "MIT",
-  "bin": {
-    "errortracker-upload-sourcemaps": "upload-sourcemaps.js"
+    "test": "node test.js",
+    "prepublishOnly": "node test.js"
   }
 }

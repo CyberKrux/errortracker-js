@@ -1,7 +1,7 @@
 /*!
  * errortracker React adapter v1.0.0. No JSX, no build step.
  *
- *   import { ErrorBoundary, reactErrorHandler } from 'errortracker-browser/react';
+ *   import { ErrorBoundary, reactErrorHandler } from 'errortracker/react';
  *
  *   // React 16-18 (and 19): wrap the app, show a fallback when a render crashes.
  *   <ErrorBoundary fallback={<p>Something went wrong.</p>}><App /></ErrorBoundary>

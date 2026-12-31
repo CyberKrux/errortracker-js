@@ -1,4 +1,4 @@
-# errortracker-browser
+# errortracker
 
 Send browser JavaScript and React errors to [errortracker](https://errortracker.dev). Tracking is free.
 No dependencies and no build step. About 5 KB gzipped, unminified.
@@ -20,18 +20,18 @@ No dependencies and no build step. About 5 KB gzipped, unminified.
 ## npm
 
 ```bash
-npm install errortracker-browser
+npm install errortracker
 ```
 
 ```js
-import ErrorTracker from 'errortracker-browser';
+import ErrorTracker from 'errortracker';
 ErrorTracker.init({ key: 'YOUR_PROJECT_KEY', endpoint: 'https://errortracker.dev/api/v1/events' });
 ```
 
 ## React
 
 ```jsx
-import { ErrorBoundary, reactErrorHandler } from 'errortracker-browser/react';
+import { ErrorBoundary, reactErrorHandler } from 'errortracker/react';
 
 <ErrorBoundary fallback={({ reset }) => <button onClick={reset}>Try again</button>}>
   <App />
